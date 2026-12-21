@@ -189,6 +189,88 @@ body.presentation-clean #shoot #liveMain #view{flex:1 1 0;min-height:0;height:10
  #printArea .print-page:last-child{break-after:auto;page-break-after:auto}
  #printArea .print-page img,#printArea .print-page canvas{display:block!important;max-width:none!important;max-height:none!important;width:100%!important;height:100%!important;object-fit:contain;margin:0!important}
 }
+
+/* Adaptive full-screen TV/phone canvas sizing. Preserve the entire frame cell. */
+main{min-width:0;max-width:100%}
+body.presentation-clean{overflow:hidden;max-width:100%;padding:0}
+body.presentation-clean #shoot{min-width:0;width:100%;margin:0;gap:6px;padding-top:max(6px,env(safe-area-inset-top));padding-bottom:max(6px,env(safe-area-inset-bottom));padding-left:max(6px,env(safe-area-inset-left));padding-right:max(6px,env(safe-area-inset-right))}
+body.presentation-clean #shoot .shoot-utility{width:100%;justify-content:center;gap:4px}
+body.presentation-clean #shoot .display-mode-toggles{justify-content:center;gap:5px;width:100%;max-width:100%}
+body.presentation-clean #shoot .display-mode-toggles button{font-size:clamp(12px,1.35vw,17px);min-height:40px;padding:7px 12px;border-radius:10px}
+#fullscreenPreview{background:#302b41;border-color:#564c6b;color:white}
+#fullscreenPreview[aria-pressed=true]{background:#645194;border-color:#a08ad6}
+body.presentation-clean #shoot #liveLayout{width:100%;max-width:100%;height:auto;min-width:0;min-height:0;flex:1 1 0;align-items:center;justify-content:center;align-content:center;gap:var(--tv-gap,8px);grid-template-columns:var(--tv-columns,minmax(0,1fr) minmax(0,22%));grid-template-rows:var(--tv-rows,minmax(0,1fr))}
+body.presentation-clean #shoot #liveMain,body.presentation-clean #shoot #liveMain #view{min-width:0;min-height:0;width:100%;height:100%;max-width:100%;max-height:100%}
+body.presentation-clean #shoot #liveMain #view{flex:1 1 0;overflow:hidden}
+body.presentation-clean #shoot #liveCrop{width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain;border-radius:0}
+body.presentation-clean #shoot .liveSide{min-width:0;min-height:0;width:100%;height:100%;max-width:100%;max-height:100%;justify-content:center;align-items:center;gap:0}
+body.presentation-clean #shoot #liveFull{flex:0 1 auto;display:block;width:100%;height:100%;max-width:100%;max-height:100%;object-fit:contain}
+body.presentation-mode.presentation-crop-only #shoot .liveSide{display:none}
+body.presentation-mode.presentation-crop-only #shoot #liveLayout{grid-template-columns:minmax(0,1fr)}
+body.presentation-clean.presentation-crop-only #shoot #liveLayout{grid-template-columns:minmax(0,1fr);grid-template-rows:minmax(0,1fr)}
+body.presentation-clean #shoot #nativePreview{width:100%;max-width:none;margin:0;border-radius:0}
+body.presentation-clean #shoot #nativeCanvas{width:100%;height:100%;max-width:100%;max-height:100%}
+@media(orientation:portrait){
+ body.presentation-clean #shoot #liveLayout{grid-template-columns:var(--tv-columns,minmax(0,1fr));grid-template-rows:var(--tv-rows,minmax(0,1fr) minmax(0,32%))}
+}
+@media(max-width:600px),(max-height:550px){
+ body.presentation-clean #shoot .display-mode-toggles button{font-size:12px;min-height:35px;padding:6px 7px;white-space:nowrap}
+ body.presentation-clean #shoot .display-mode-toggles{gap:4px}
+}
+/* No overflow from intrinsic canvas widths or the horizontally scrollable category list. */
+#result{width:100%;min-width:0;padding-bottom:calc(116px + env(safe-area-inset-bottom))}
+#result .result-layout{width:100%;min-width:0;grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:18px;align-items:start}
+#result .photo-result,#result .result-controls,#result .frames,#result .frame-filter{min-width:0;max-width:100%}
+#result .photo-result{width:100%;min-height:0;padding:12px;overflow:hidden}
+#result .photo-result canvas{display:block;width:auto;height:auto;max-width:100%;max-height:65vh;max-height:65dvh;object-fit:contain;flex:0 1 auto}
+#result .result-controls{display:flex;flex-direction:column;align-items:stretch;gap:12px;width:100%}
+#result .result-controls .result-actions{order:0;position:static;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px;background:none;padding:0;margin:0}
+#result .result-actions button{width:100%;min-width:0;min-height:44px;font-size:clamp(14px,1.8vw,18px);padding:10px 8px;line-height:1.3;white-space:normal}
+#result .frame-filter{width:100%;margin:0;justify-content:flex-start;flex-wrap:nowrap;overflow-x:auto;overscroll-behavior-inline:contain;scrollbar-width:thin}
+#result .filter{flex:0 0 auto;white-space:nowrap}
+#result .frames{grid-template-columns:repeat(auto-fill,minmax(min(112px,100%),1fr));gap:8px}
+#result .frame{min-width:0;overflow-wrap:anywhere}
+#result .result-savebar{position:fixed;z-index:8;bottom:0;left:0;right:0;width:100%;padding:9px max(12px,env(safe-area-inset-right)) calc(10px + env(safe-area-inset-bottom)) max(12px,env(safe-area-inset-left));background:#fffdfa;border-top:1px solid #ded6ca;box-shadow:0 -4px 18px #30233820}
+#result .result-save-inner{display:grid;width:100%;max-width:930px;grid-template-columns:minmax(0,1.25fr) minmax(0,1fr);gap:7px;margin:auto;align-items:center}
+#result .result-save-inner button{min-width:0;width:100%;min-height:49px;font-size:clamp(14px,2vw,20px);line-height:1.2;padding:10px 7px;border-radius:13px;white-space:normal;box-shadow:none}
+#result #saveStatus{grid-column:1/-1;margin:0;font-size:13px;line-height:1.35;color:#473a75;overflow-wrap:anywhere}
+#result #saveStatus:empty{display:none}
+body.result-screen .footer{padding-bottom:calc(92px + env(safe-area-inset-bottom))}
+@media(orientation:portrait) and (max-width:750px){
+ #result .result-layout{grid-template-columns:minmax(0,1fr);gap:10px}
+ #result .photo-result canvas{max-height:53vh;max-height:53dvh}
+ #result .frames{grid-template-columns:repeat(2,minmax(0,1fr))}
+ #result .result-controls{gap:9px}
+}
+@media(orientation:landscape) and (max-height:550px){
+ #result{padding-top:8px}
+ #result .steps,#result .sub{display:none}
+ #result h1{font-size:23px;margin:2px 0 9px}
+ #result .swapTip{font-size:13px;margin-bottom:9px;padding:6px 10px}
+ #result .result-layout{grid-template-columns:minmax(0,38%) minmax(0,1fr);gap:12px}
+ #result .photo-result{padding:7px}
+ #result .photo-result canvas{max-height:48vh;max-height:48dvh}
+ #result .result-actions button{min-height:40px;font-size:14px;padding:7px 6px}
+ #result .result-savebar{padding-top:5px;padding-bottom:calc(5px + env(safe-area-inset-bottom))}
+ #result .result-save-inner button{min-height:41px;font-size:15px;padding:7px 8px}
+}
+@media print{#result .result-savebar{display:none!important}}
+
+
+/* Saved four-cut import confirmation: compare the source strip and exact source cell. */
+#photoEditDialog #editSavedCut{grid-column:1/-1;background:#e9e1f9;border-color:#aa97d4;color:#473a75;font-size:16px;min-height:45px}
+#editSavedBox{border:1px solid #ded3f4;border-radius:14px;background:#f7f3ff;padding:12px;margin:12px 0}
+.saved-cut-title{font-size:17px;font-weight:900;color:#473a75}
+.saved-cut-images{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.2fr);gap:10px;align-items:center}
+.saved-cut-images>div{min-width:0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.saved-cut-images canvas{display:block;width:auto;height:auto;max-width:100%;max-height:34vh;max-height:34dvh;object-fit:contain;background:white;box-shadow:0 2px 8px #30233820;border-radius:5px}
+.saved-cut-images span{font-size:13px;font-weight:800;text-align:center;color:#51466b}
+#editSavedWarning{color:#7f4421;font-weight:700}
+#editSavedWarning:empty{display:none}
+#editSavedCancel{grid-column:1/-1}
+#editSavedNotice{background:#f1ebfb;border:1px solid #d8cbef;padding:9px;border-radius:10px}
+#result .frame:disabled{opacity:.48}
+
 </style><style id="pageSize">@page{size:297mm 210mm;margin:0}</style></head><body>
 <header id="mainHeader"><div class="brand"><span>●</span> jaewon4cut</div><div class="header-actions"><button class="small" id="soundBtn" aria-label="음성 안내 켜기 또는 끄기">🔊 음성</button><button class="small" id="adminBtn">▣ 직원 관리</button><button class="small" id="a4Menu">▤ A4 인쇄</button><button class="small" id="settingsBtn">⚙ 설정</button><button class="small" id="homeBtn">⌂ 처음으로</button></div></header>
 <main><section class="screen" id="choose"><div class="steps"><span class="step on">1 프레임 고르기</span><span class="step">2 사진 찍기</span><span class="step">3 완성!</span></div><h1>어떤 프레임이 좋아요?</h1><p class="sub">마음에 드는 그림을 눌러 주세요.</p><div class="frame-filter" id="filters"></div><div class="frames" id="frameList"></div><div class="actionbar"><button class="primary" id="goShoot">📷 사진 찍기</button><button class="secondary" id="uploadStart">🖼 사진 불러오기</button></div></section>
@@ -202,17 +284,27 @@ body.presentation-clean #shoot #liveMain #view{flex:1 1 0;min-height:0;height:10
  <div class="display-mode-toggles">
   <button type="button" id="fullscreenShutter" hidden disabled aria-label="사진 촬영">📷 촬영</button>
   <button type="button" id="fullscreenAuto" hidden disabled aria-label="자동 연속 촬영">⏱ 자동 연속촬영</button>
+  <button type="button" id="fullscreenPreview" aria-pressed="false" hidden>현재 컷만 크게</button>
   <button type="button" id="showDisplayControls" aria-controls="displayPanelToggles" aria-expanded="false" hidden>☰ 조작 열기</button>
   <button type="button" id="fullscreenToggle" aria-pressed="false">⛶ 전체화면</button>
  </div>
  <p id="fullscreenHint" hidden>주소창 없이 사용하려면 Safari의 공유 메뉴에서 홈 화면에 추가한 뒤 웹 앱으로 실행하세요.</p>
 </div>
 <div id="shootIntro"><div class="steps"><span class="step">1 프레임 고르기</span><span class="step on">2 사진 찍기</span><span class="step">3 완성!</span></div><h1>카메라를 보고 웃어요!</h1><p class="sub" id="shootSub">시작 버튼을 누르면 사진을 4번 찍어요.</p><div class="mobile-mode" id="mobileMode"><button type="button" id="liveMode" class="secondary">실시간 프레임 촬영</button><button type="button" id="nativeMode" class="secondary">기본 카메라 앱</button><label for="facingSelect" class="editHint">카메라 방향</label><select id="facingSelect"><option value="user">전면 카메라</option><option value="environment">후면 카메라</option></select></div><p id="mobileModeNote" aria-live="polite"></p><div class="camera-toolbar" id="liveToolbar"><label for="cameraSelect">카메라</label><select id="cameraSelect" class="camera-select"><option value="">기본 카메라</option></select><button class="small" id="refreshCamera">↻ 목록 새로고침</button></div></div><div class="shoot-layout" id="liveLayout"><div class="liveMain" id="liveMain"><div class="view" id="view"><video id="video" autoplay playsinline muted hidden></video><canvas id="liveCrop" hidden aria-label="현재 컷 전체 실시간 미리보기"></canvas><div class="camera-note" id="cameraNote">📷 카메라를 준비하고 있어요.</div><div class="countdown" id="countdown" hidden></div><div class="flash" id="flash"></div></div><div id="liveCaptureBar" hidden><button class="primary" id="manualCapture" disabled>📷 지금 한 장 찍기</button><button class="secondary" id="start" disabled>⏱ 자동 연속 촬영</button><button class="secondary" id="liveUndo" disabled>이전 사진 취소</button><button class="secondary" id="cancelShoot" hidden>■ 촬영 멈추기</button><p id="liveCameraStatus" class="action-sub" aria-live="polite"></p></div></div><div class="liveSide"><div class="liveLabel" id="liveLabel">1번째 사진</div><canvas id="liveFull" hidden aria-label="선택한 프레임 전체 미리보기"></canvas><div class="thumbs" id="thumbs"></div><p class="status" id="progress">0 / 4장</p></div></div><div class="native-preview" id="nativePreview" hidden><canvas id="nativeCanvas" aria-label="현재 프레임 미리보기"></canvas><div id="nativeControls"><h2 id="nativeTitle">첫 번째 사진</h2><p id="nativeHelp">기본 카메라 앱에서 촬영한 사진을 이 프레임에 넣어요.</p><div class="native-actions"><button class="primary" id="nativeCapture">📷 사진 찍기</button><button class="secondary" id="nativeUndo" disabled>이전 사진 취소</button></div><p id="nativeStatus" class="editHint" aria-live="polite"></p></div></div><div class="notice" id="cameraError" hidden></div><div id="shootControlGroup"><div class="actionbar" id="shootActions"><button class="secondary" id="retryCamera" hidden>카메라 다시 연결</button><button class="secondary" id="uploadShoot">🖼 사진 불러오기</button></div></div></section>
-<section class="screen" id="result" hidden><div class="steps"><span class="step">1 프레임 고르기</span><span class="step">2 사진 찍기</span><span class="step on">3 완성!</span></div><h1>우리의 네컷 완성!</h1><p class="sub">프레임을 바꿔도 사진은 그대로예요.</p><div class="swapTip" id="swapTip">원하면 아래에서 다른 프레임을 눌러 같은 사진을 바로 바꿔볼 수 있어요.</div><div class="result-layout"><div class="photo-result"><canvas id="finalCanvas" width="600" height="1800" aria-label="완성된 네컷 사진"></canvas></div><div class="result-controls"><div class="frame-filter" id="resultFilters"></div><div class="frames" id="resultFrames"></div><div class="actionbar"><button class="primary" id="save">⬇ 사진 저장</button><button class="secondary" id="shareMobile">공유 / 사진첩 저장</button><button class="secondary" id="editPhotos">✎ 사진 수정</button><button class="secondary" id="print">🖨 현재 사진 인쇄 목록에 추가</button><button class="secondary" id="retake">📷 다시 찍기</button><button class="secondary" id="done">⌂ 처음으로</button></div><p class="status" id="saveStatus" aria-live="polite"></p><p class="a4Help">상단 A4 인쇄 메뉴에서 저장된 사진을 모아서 인쇄할 수 있어요. 세로형은 50.8×152.4mm 기준입니다.</p></div></div></section></main>
-<footer class="footer">사진은 이 기기에서만 처리됩니다. 별도 서버로 전송하지 않습니다.</footer><input id="files" type="file" accept="image/*" multiple hidden><input id="nativeFile" type="file" accept="image/*" capture="user" aria-label="기본 카메라로 사진 촬영"><input id="a4Files" type="file" accept="image/*" multiple hidden><div class="dialog" id="saveMobileDialog" hidden><div class="mobileSavePanel" role="dialog" aria-modal="true" aria-label="완성 사진 저장"><h2>완성 사진</h2><p class="editHint">사진을 길게 눌러 사진 앱에 저장하거나 아래 다운로드 버튼을 이용하세요.</p><img id="saveMobileImage" alt="저장할 네컷 사진"><div class="actionbar"><button class="primary" id="mobileDownload">PNG 다운로드</button><button class="secondary" id="closeMobileSave">닫기</button></div></div></div><div class="dialog" id="photoEditDialog" hidden><div class="photoEditPanel" role="dialog" aria-modal="true" aria-labelledby="photoEditTitle"><h2 id="photoEditTitle">사진 수정</h2><p class="editHint" id="editFrameLabel"></p><div class="editColumns"><div class="editPreview"><canvas id="photoEditCanvas" aria-label="사진 위치 조정 미리보기"></canvas></div><div><strong>수정할 사진 선택</strong><div class="editSlotButtons" id="editSlotButtons"></div>
-<div class="editReplaceActions"><button type="button" class="primary" id="editRetakePhoto">📷 선택 사진 다시 찍기</button><button type="button" class="secondary" id="editReplacePhoto">🖼 다른 사진 불러오기</button><button type="button" class="secondary" id="editRestorePhoto" disabled>원래 사진으로 복원</button></div>
-<input type="file" accept="image/*" id="editPhotoFile" hidden><input type="file" accept="image/*" capture="user" id="editNativeFile" hidden>
+<section class="screen" id="result" hidden><div class="steps"><span class="step">1 프레임 고르기</span><span class="step">2 사진 찍기</span><span class="step on">3 완성!</span></div><h1>우리의 네컷 완성!</h1><p class="sub" id="resultSub">프레임을 바꿔도 사진은 그대로예요.</p><div class="swapTip" id="swapTip">원하면 아래에서 다른 프레임을 눌러 같은 사진을 바로 바꿔볼 수 있어요.</div><div class="result-layout"><div class="photo-result"><canvas id="finalCanvas" width="600" height="1800" aria-label="완성된 네컷 사진"></canvas></div><div class="result-controls"><div class="actionbar result-actions"><button class="secondary" id="editPhotos">✎ 사진 수정</button><button class="secondary" id="print">🖨 인쇄 목록에 추가</button><button class="secondary" id="retake">📷 다시 찍기</button><button class="secondary" id="done">⌂ 처음으로</button></div><div class="frame-filter" id="resultFilters"></div><div class="frames" id="resultFrames"></div><p class="a4Help">상단 A4 인쇄 메뉴에서 저장된 사진을 모아서 인쇄할 수 있어요. 세로형은 50.8×152.4mm 기준입니다.</p></div></div><div class="result-savebar" id="resultSaveBar"><div class="result-save-inner"><button class="primary" id="shareMobile">📷 사진첩 저장 / 공유</button><button class="secondary" id="save">⬇ PNG 다운로드</button><p class="status" id="saveStatus" aria-live="polite"></p></div></div></section></main>
+<footer class="footer">사진은 이 기기에서만 처리됩니다. 별도 서버로 전송하지 않습니다.</footer><input id="files" type="file" accept="image/*" multiple hidden><input id="nativeFile" type="file" accept="image/*" capture="user" aria-label="기본 카메라로 사진 촬영"><input id="a4Files" type="file" accept="image/*" multiple hidden><div class="dialog" id="saveMobileDialog" hidden><div class="mobileSavePanel" role="dialog" aria-modal="true" aria-label="완성 사진 저장"><h2>완성 사진</h2><p class="editHint">사진을 길게 눌러 ‘사진에 저장’을 선택하세요. 또는 PNG 다운로드를 이용하세요.</p><img id="saveMobileImage" alt="저장할 네컷 사진"><div class="actionbar"><button class="primary" id="mobileDownload">PNG 다운로드</button><button class="secondary" id="closeMobileSave">닫기</button></div></div></div><div class="dialog" id="photoEditDialog" hidden><div class="photoEditPanel" role="dialog" aria-modal="true" aria-labelledby="photoEditTitle"><h2 id="photoEditTitle">사진 수정</h2><p class="editHint" id="editFrameLabel"></p><div class="editColumns"><div class="editPreview"><canvas id="photoEditCanvas" aria-label="사진 위치 조정 미리보기"></canvas></div><div><strong>수정할 사진 선택</strong><div class="editSlotButtons" id="editSlotButtons"></div>
+<div class="editReplaceActions"><button type="button" class="primary" id="editRetakePhoto">📷 선택 사진 다시 찍기</button><button type="button" class="secondary" id="editSavedCut">🖼 저장한 네컷에서 가져오기</button><button type="button" class="secondary" id="editReplacePhoto">🖼 일반 사진 불러오기</button><button type="button" class="secondary" id="editRestorePhoto" disabled>원래 사진으로 복원</button></div>
+<input type="file" accept="image/*" id="editSavedCutFile" hidden><input type="file" accept="image/*" id="editPhotoFile" hidden><input type="file" accept="image/*" capture="user" id="editNativeFile" hidden>
 <div id="editRetakeBox" hidden><video id="editRetakeVideo" autoplay playsinline muted></video><canvas id="editRetakeCanvas" aria-label="선택 사진 재촬영 미리보기"></canvas><p class="editHint" id="editRetakeStatus" role="status"></p><div class="editReplaceActions"><button type="button" id="editRetakeShot" class="primary" disabled>📷 지금 찍기</button><button type="button" id="editNativeShot" class="secondary">기본 카메라 앱 / 사진 선택</button><button type="button" id="editRetakeCancel" class="secondary">재촬영 취소</button></div></div>
+
+<div id="editSavedBox" hidden>
+ <div class="saved-cut-title" id="editSavedTitle">저장된 네컷 확인</div>
+ <p class="editHint">현재와 같은 프레임의 완성 사진인지 확인하세요. 표시한 번호만 가져옵니다.</p>
+ <div class="saved-cut-images"><div><canvas id="editSavedFull" aria-label="저장된 네컷 및 가져올 영역"></canvas><span>저장된 네컷</span></div><div><canvas id="editSavedPreview" aria-label="가져올 사진 미리보기"></canvas><span id="editSavedPreviewLabel">가져올 사진</span></div></div>
+ <p class="editHint" id="editSavedWarning" role="status"></p>
+ <div class="editReplaceActions"><button type="button" class="primary" id="editSavedConfirm">선택한 컷 가져오기</button><button type="button" class="secondary" id="editSavedCancel">가져오기 취소</button></div>
+</div>
+<p class="editHint" id="editSavedNotice" hidden>저장된 네컷에서 가져온 컷입니다. 이미 장식이 합쳐져 있으므로 위치·확대 조절은 할 수 없어요. 일반 사진으로 교체하거나 원래 사진으로 복원할 수 있습니다.</p>
 <p id="editPhotoStatus" class="editHint" role="status"></p><div id="editPositionControls"><p class="editHint">미리보기에서 사진을 선택한 뒤 드래그하거나 아래 조절 막대를 사용하세요.</p><label class="editRange">사진 크기<output id="editZoomValue">100%</output><input id="editZoom" type="range" min="100" max="300" step="1" value="100"></label><label class="editRange">좌우 위치<output id="editXValue">0</output><input id="editX" type="range" min="-100" max="100" step="1" value="0"></label><label class="editRange">상하 위치<output id="editYValue">0</output><input id="editY" type="range" min="-100" max="100" step="1" value="0"></label><div class="editNudge"><button type="button" data-edit-nudge="0,-10" aria-label="위로 이동">↑</button><button type="button" data-edit-nudge="-10,0" aria-label="왼쪽으로 이동">←</button><button type="button" id="editCenter" aria-label="가운데로 이동">◎</button><button type="button" data-edit-nudge="10,0" aria-label="오른쪽으로 이동">→</button><button type="button" data-edit-nudge="0,10" aria-label="아래로 이동">↓</button></div><p class="editHint">사진과 칸의 비율이 같을 때는 사진을 먼저 확대해야 이동할 수 있어요. 사진이 칸 밖으로 삐져나가지 않습니다.</p><div class="editButtons"><button class="secondary" id="resetEditSlot">이 사진 위치 초기화</button><button class="secondary" id="resetEditAll">모든 사진 위치 초기화</button></div></div></div></div><div class="actionbar"><button class="secondary" id="cancelEditPhotos">취소</button><button class="primary" id="applyEditPhotos">수정 완료</button></div></div></div><div class="dialog" id="settings" hidden><div role="dialog" aria-modal="true" aria-label="촬영 설정"><h2>촬영 설정</h2><p class="adminHelp">스마트폰을 웹캠으로 연결한 뒤 촬영 화면에서 카메라를 선택하세요. 아이폰·윈도우는 Camo(USB 또는 Wi-Fi), 안드로이드·윈도우 11은 연결된 카메라 기능을 사용할 수 있습니다. 블루투스 단독 연결은 지원하지 않습니다.</p><label class="setting">사진마다 대기 시간<select id="delay"><option value="3">3초</option><option value="5" selected>5초</option><option value="7">7초</option><option value="10">10초</option></select></label><label class="setting">완성 사진 좌우반전<input type="checkbox" id="mirror" checked></label><label class="setting">음성 안내<input type="checkbox" id="voice" checked></label><label class="setting">날짜 표시<input type="checkbox" id="date" checked></label><div class="actionbar"><button class="primary" id="closeSettings">확인</button></div></div></div><div class="dialog" id="adminLock" hidden><div role="dialog" aria-modal="true" aria-label="직원 관리 비밀번호"><h2>직원 관리</h2><p class="adminHelp">비밀번호를 입력해 주세요.</p><form id="pinForm"><input id="adminPin" type="password" inputmode="numeric" maxlength="4" pattern="[0-9]{4}" autocomplete="off" aria-label="비밀번호" required><p id="pinError" class="adminHelp" role="alert" style="color:#b32637;min-height:24px;margin:8px 0"></p><div class="pinKeys" id="pinKeys"></div><div class="actionbar"><button type="button" class="secondary" id="cancelPin">취소</button><button class="primary" type="submit">확인</button></div></form></div></div><div class="dialog" id="admin" hidden><div class="adminPanel" role="dialog" aria-modal="true" aria-label="직원 프레임 관리"><h2>직원 프레임 관리</h2><p class="adminHelp">기존 프레임과 새 프레임을 모두 수정하거나 삭제할 수 있습니다. 사진 영역을 드래그하거나 수치로 지정하세요. 투명 PNG는 장식을 사진 위에 유지할 수 있으며, 일반 이미지도 사진을 위에 덮는 방식으로 등록할 수 있습니다. 이 메뉴는 비밀번호 입력 후 사용할 수 있습니다.</p><div class="adminGrid"><div><canvas id="adminPreview" width="300" height="900"></canvas></div><div><label for="frameName">프레임 이름</label><input id="frameName" maxlength="30" placeholder="예: 우리 반 생일"><label for="frameFile">프레임 이미지 선택</label><input id="frameFile" type="file" accept="image/png,image/jpeg,image/webp"><label for="frameLayer">합성 방식</label><select id="frameLayer"><option value="overlay">프레임이 사진 위 (투명 PNG)</option><option value="top">사진이 프레임 위 (지정 범위만 덮기)</option></select><button class="secondary" id="newFrame" style="margin-top:10px">＋ 새 프레임 추가</button><p class="adminHelp" id="frameHint">PNG, JPG, WEBP를 선택하세요. 수정 중 새 이미지를 선택하면 기존 사진 영역과 추천 순서는 유지됩니다.</p><div class="downloadActions"><button type="button" class="secondary" id="downloadDraft" disabled>⬇ 현재 프레임 PNG 받기</button></div><label for="slotSelect">수정할 사진 영역</label><select id="slotSelect"><option value="0">1번째 사진</option><option value="1">2번째 사진</option><option value="2">3번째 사진</option><option value="3">4번째 사진</option></select><p class="adminHelp">미리보기에서 원하는 영역을 드래그해 주세요. 아래 수치는 프레임 전체를 100%로 본 위치와 크기입니다. 색상 예시가 실제 사진이 보이는 부분입니다.</p><div class="slotFields"><label>왼쪽 (%)<input id="slotX" type="number" min="0" max="100" step="0.1"></label><label>위쪽 (%)<input id="slotY" type="number" min="0" max="100" step="0.1"></label><label>너비 (%)<input id="slotW" type="number" min="1" max="100" step="0.1"></label><label>높이 (%)<input id="slotH" type="number" min="1" max="100" step="0.1"></label></div><details class="photoDefault"><summary>사진 기본 확대·위치 설정 (선택)</summary><p class="adminHelp">이 프레임을 사용할 때 선택한 칸의 사진에 기본 적용됩니다. 촬영 후에도 각 사진을 수정할 수 있습니다.</p><label class="editRange">크기 <output id="defaultZoomValue">100%</output><input id="defaultZoom" type="range" min="100" max="300" step="1" value="100"></label><label class="editRange">좌우 <output id="defaultXValue">0</output><input id="defaultX" type="range" min="-100" max="100" step="1" value="0"></label><label class="editRange">상하 <output id="defaultYValue">0</output><input id="defaultY" type="range" min="-100" max="100" step="1" value="0"></label><button class="secondary" id="resetDefault">이 칸 기본 확대·위치 초기화</button></details><div class="actionbar"><button class="secondary" id="resetSlots">기본 위치</button><button class="secondary" id="downloadTemplate">PNG 도안 받기</button><button class="primary" id="registerFrame" disabled>프레임 등록</button></div><p id="adminStatus" class="adminHelp" aria-live="polite"></p><div class="adminSection"><h3 style="margin:0 0 8px">촬영 및 추천 설정</h3><div class="settingRow"><label for="adminShotCount">한 번에 찍을 사진 수</label><select id="adminShotCount"><option value="1">1장</option><option value="2">2장</option><option value="3">3장</option><option value="4">4장</option></select></div><div class="settingRow"><label for="adminAllowSwap">촬영 후 다른 프레임으로 바꾸기 안내</label><input id="adminAllowSwap" type="checkbox" checked></div><p class="adminHelp" style="margin:8px 0 0">추천 프레임은 아래 목록에서 ★ 버튼을 눌러 지정할 수 있습니다. 추천된 프레임은 ↑ ↓ 버튼으로 순서를 바꿀 수 있고, 메인 화면 추천 메뉴에 같은 순서로 표시됩니다.</p></div><h3>전체 프레임 관리</h3><p class="adminHelp">PNG 버튼으로 개별 다운로드하거나 아래에서 현재 등록된 모든 프레임을 ZIP으로 저장하세요.</p><button class="secondary" id="downloadAllFrames">⬇ 모든 프레임 ZIP 받기</button><p class="adminHelp" id="frameDownloadStatus" aria-live="polite"></p><div id="customList" class="adminList"></div><button class="secondary" id="restoreBuiltin" style="margin-top:10px">기본 프레임 복원</button></div></div><div class="actionbar"><button class="secondary" id="closeAdmin">닫기</button></div></div></div><div class="dialog" id="a4Dialog" hidden><div class="a4Panel" role="dialog" aria-modal="true" aria-label="A4 사진 인쇄"><div class="a4Top"><h2>A4 사진 인쇄</h2><button class="small" id="a4Close">닫기</button></div><p class="adminHelp" style="margin:8px 0">저장한 네컷 사진을 불러온 후 사진을 누르면 인쇄 목록에 한 장씩 추가됩니다. 같은 사진도 여러 번 누를 수 있어요.</p><div class="a4Toolbar"><button class="secondary" id="a4Import">＋ 저장 사진 불러오기</button><button class="secondary" id="a4Current" hidden>＋ 현재 완성 사진</button><label for="a4Orientation">용지 방향</label><select id="a4Orientation"><option value="landscape" selected>A4 가로 · 297 × 210mm</option><option value="portrait">A4 세로 · 210 × 297mm</option></select><button class="small" id="a4ClearSources">불러온 사진 비우기</button></div><div class="a4Columns"><div><h3>저장된 사진 <span id="a4SourceCount"></span></h3><div id="a4Sources" class="a4SourceGrid"></div><h3>인쇄 목록 <span id="a4QueueCount"></span></h3><div class="a4Toolbar" style="margin:5px 0"><button class="small" id="a4Undo">↶ 실행 취소</button><button class="small" id="a4ClearQueue">목록 전체 비우기</button></div><div id="a4Queue" class="a4Queue"></div></div><div><h3>인쇄 미리보기</h3><div id="a4PreviewList" class="a4PreviewList"></div><p class="a4Meta" id="a4Meta" aria-live="polite"></p></div></div><p class="a4PrintError" id="a4Error" role="status"></p><p class="adminHelp" style="margin:5px 0">세로형 50.8×152.4mm / 넓은 2×2형 101.6×152.4mm 기준. 원본 비율을 유지하고, 사진의 재단 위치에 A4 용지 끝까지 이어지는 진한 실선을 표시합니다. 인쇄 설정: A4 · 선택한 용지 방향 · 실제 크기(100%) · 머리글/바닥글 끄기. 프린터가 방향을 자동으로 바꾸면 PDF 저장 후 인쇄하세요.</p><div class="actionbar"><button class="secondary" id="a4Cancel">닫기</button><button class="secondary" id="a4PDF" disabled>PDF 저장</button><button class="primary" id="a4Print" disabled>🖨 인쇄하기</button></div></div></div><div class="print-only" id="printArea"></div>
 <script>
 'use strict';const $=id=>document.getElementById(id); const W=600,H=1800; const slots=Array.from({length:4},(_,i)=>({x:44,y:100+i*385,w:512,h:350}));
@@ -251,21 +343,60 @@ function transformFor(t,i,edits){return cleanTransform(edits?.[i]||t.photoTransf
 function cropMetrics(im,w,h,adj){if(!im)return null;let iw=im.videoWidth||im.naturalWidth||im.width,ih=im.videoHeight||im.naturalHeight||im.height;if(!iw||!ih||w<=0||h<=0)return null;let a=cleanTransform(adj),s=Math.max(w/iw,h/ih)*a.zoom/100,sw=Math.min(iw,w/s),sh=Math.min(ih,h/s);return {iw,ih,sw,sh,x:(iw-sw)*(1-a.x/100)/2,y:(ih-sh)*(1-a.y/100)/2,panW:(iw-sw)*s,panH:(ih-sh)*s}}
 function cover(c,im,x,y,w,h,adj){let m=cropMetrics(im,w,h,adj);if(!m)return;c.drawImage(im,m.x,m.y,m.sw,m.sh,x,y,w,h)}
 function placeholder(c,s,i){c.fillStyle=['#e5ddd8','#dce4e5','#e9e2d5','#e5dbe5'][i];c.fillRect(s.x,s.y,s.w,s.h);c.fillStyle='#fff9';c.beginPath();c.arc(s.x+s.w/2,s.y+s.h*.35,s.h*.15,0,Math.PI*2);c.fill();c.beginPath();c.ellipse(s.x+s.w/2,s.y+s.h*.78,s.h*.28,s.h*.27,0,Math.PI,0);c.fill();c.fillStyle='#837b80';c.font='bold 36px sans-serif';c.textAlign='center';c.fillText(String(i+1),s.x+s.w/2,s.y+s.h*.91)}
-function draw(canvas,idx,images=[],sample=false,edits=null){let c=canvas.getContext('2d'),t=themes[idx];c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';if(t.art){let w=canvas.width,h=canvas.height;c.fillStyle='#fff';c.fillRect(0,0,w,h);if(t.layer==='top'&&t.image)c.drawImage(t.image,0,0,w,h);t.slots.forEach((a,i)=>{let q={x:a.x*w,y:a.y*h,w:a.w*w,h:a.h*h};if(images[i])cover(c,images[i],q.x,q.y,q.w,q.h,transformFor(t,i,edits));else placeholder(c,q,i)});if(t.layer!=='top'&&t.image)c.drawImage(t.image,0,0,w,h);return}c.save();c.scale(canvas.width/W,canvas.height/H);if(t.custom){c.fillStyle='#fff';c.fillRect(0,0,W,H);t.slots.forEach((a,i)=>{c.save();c.beginPath();c.rect(a.x,a.y,a.w,a.h);c.clip();if(images[i])cover(c,images[i],a.x,a.y,a.w,a.h,transformFor(t,i,edits));else placeholder(c,a,i);c.restore()});c.drawImage(t.image,0,0,W,H);c.restore();return}c.fillStyle=t.bg;c.fillRect(0,0,W,H);if(specialKinds.includes(t.kind)){special(c,t.kind,72,49,38);special(c,t.kind,528,49,38);special(c,t.kind,300,1750,32)}if(t.kind!=='classic'){for(let i=0;i<42;i++){let y=24+i*43,x=i%2?18:582;shape(c,t.kind,x,y,8+i%3*3,i%3===0?t.ink:t.accent)}}c.textAlign='center';c.fillStyle=t.ink;c.font='900 38px "Malgun Gothic",sans-serif';c.fillText('jaewon4cut',300,65);if(!specialKinds.includes(t.kind)){shape(c,t.kind,88,54,22,t.accent);shape(c,t.kind,512,54,22,t.accent);}slots.forEach((s,i)=>{c.fillStyle=t.kind==='classic'?'#f8f8f8':'#fff';c.fillRect(s.x-5,s.y-5,s.w+10,s.h+10);if(images[i])cover(c,images[i],s.x,s.y,s.w,s.h,transformFor(t,i,edits));else placeholder(c,s,i)});c.fillStyle=t.ink;c.font='bold 32px "Malgun Gothic",sans-serif';c.fillText(t.cat==='크리스마스'?'MERRY CHRISTMAS':t.cat==='생일'?'HAPPY BIRTHDAY':t.cat==='포켓몬'?'오늘의 모험!':'오늘도 함께, 행복한 순간',300,1650);c.font='500 25px sans-serif';if(conf.date){let d=new Date();c.fillText(sample?'HAPPY DAY':`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`,300,1698)}shape(c,t.kind,245,1750,16,t.accent);shape(c,t.kind,300,1750,20,t.accent);shape(c,t.kind,355,1750,16,t.accent);c.restore()}
-function renderFrames(id){let el=$(id);el.replaceChildren();let items=category==='추천'?conf.recommended.map(fid=>{let i=themes.findIndex(t=>t.id===fid);return i<0?null:[themes[i],i]}).filter(Boolean):themes.map((t,i)=>[t,i]).filter(([t])=>category==='전체'||t.cat===category);if(id==='frameList'&&screen==='choose'){if(items.length&&!items.some(([t,i])=>i===selected))selected=items[0][1];$('goShoot').disabled=!items.length;$('uploadStart').disabled=!items.length;}if(!items.length){let msg=document.createElement('div');msg.className='emptyFrames';let p=document.createElement('p');p.textContent=category==='추천'?'아직 추천 프레임이 없어요. 직원 관리에서 추천할 프레임을 선택해 주세요.':'이 메뉴에 등록된 프레임이 없어요.';let btn=document.createElement('button');btn.className='secondary';btn.textContent='전체 프레임 보기';btn.onclick=()=>{category='전체';renderFilters();renderFrames('frameList');renderFrames('resultFrames')};msg.append(p,btn);el.append(msg);return;}items.forEach(([t,i])=>{let b=document.createElement('button');b.className='frame'+(i===selected?' chosen':'');b.setAttribute('aria-pressed',String(i===selected));let can=document.createElement('canvas');can.height=450;can.width=Math.round(450*(t.ratio||1/3));draw(can,i,[],true);let name=document.createElement('span');name.textContent=t.name;let check=document.createElement('span');check.className='check';check.textContent=i===selected?'✓ 선택됨':' ';b.append(can,name,check);b.onclick=()=>{selected=i;renderFrames('frameList');renderFrames('resultFrames');if(screen==='result')renderResult();speak(t.name)};el.append(b)})}
+function isSavedCut(im){return !!(im&&im.savedCut===true&&im.patch)}
+function hasSavedCuts(images=photos){return images.some(isSavedCut)}
+function savedCutRect(q,w,h){
+ const x=Math.max(0,Math.min(w-1,Math.round(q.x*w))),y=Math.max(0,Math.min(h-1,Math.round(q.y*h)));
+ return {x,y,w:Math.max(1,Math.min(w,Math.round((q.x+q.w)*w))-x),h:Math.max(1,Math.min(h,Math.round((q.y+q.h)*h))-y)};
+}
+function savedCutVisibleRects(t,index,w,h){
+ const slots=normalizedSlots(t),first=savedCutRect(slots[index],w,h);
+ let rects=[first];
+ // Later slots are drawn above earlier ones. Keep their visible pixels intact.
+ for(let i=index+1;i<slots.length;i++){const cut=savedCutRect(slots[i],w,h),next=[];
+  for(const a of rects){
+   const x=Math.max(a.x,cut.x),y=Math.max(a.y,cut.y),r=Math.min(a.x+a.w,cut.x+cut.w),b=Math.min(a.y+a.h,cut.y+cut.h);
+   if(r<=x||b<=y){next.push(a);continue}
+   if(y>a.y)next.push({x:a.x,y:a.y,w:a.w,h:y-a.y});
+   if(b<a.y+a.h)next.push({x:a.x,y:b,w:a.w,h:a.y+a.h-b});
+   if(x>a.x)next.push({x:a.x,y,w:x-a.x,h:b-y});
+   if(r<a.x+a.w)next.push({x:r,y,w:a.x+a.w-r,h:b-y});
+  }
+  rects=next;
+ }
+ return rects;
+}
+function draw(canvas,idx,images=[],sample=false,edits=null){
+ if(!images.some(isSavedCut))return drawBase(canvas,idx,images,sample,edits);
+ const t=themes[idx],base=images.map(im=>isSavedCut(im)?im.original:im);
+ const tx=normalizedSlots(t).map((q,i)=>isSavedCut(images[i])?images[i].originalTransform:transformFor(t,i,edits));
+ drawBase(canvas,idx,base,sample,tx);
+ const c=canvas.getContext('2d'),slots=normalizedSlots(t);
+ images.forEach((im,i)=>{
+  if(!isSavedCut(im)||im.frameId!==t.id||im.index!==i||!slots[i])return;
+  const q=savedCutRect(slots[i],canvas.width,canvas.height);
+  // Already composited artwork: paste just this cell, after drawing the frame once.
+  let patch=im.patch;
+  if(q.w!==patch.width||q.h!==patch.height){const temp=makeCanvas(q.w,q.h),pc=temp.getContext('2d');pc.imageSmoothingEnabled=true;pc.imageSmoothingQuality='high';pc.drawImage(patch,0,0,q.w,q.h);patch=temp}
+  const pc=patch.getContext('2d');
+  for(const r of savedCutVisibleRects(t,i,canvas.width,canvas.height))c.putImageData(pc.getImageData(r.x-q.x,r.y-q.y,r.w,r.h),r.x,r.y);
+ });
+}
+function drawBase(canvas,idx,images=[],sample=false,edits=null){let c=canvas.getContext('2d'),t=themes[idx];c.imageSmoothingEnabled=true;c.imageSmoothingQuality='high';if(t.art){let w=canvas.width,h=canvas.height;c.fillStyle='#fff';c.fillRect(0,0,w,h);if(t.layer==='top'&&t.image)c.drawImage(t.image,0,0,w,h);t.slots.forEach((a,i)=>{let q={x:a.x*w,y:a.y*h,w:a.w*w,h:a.h*h};if(images[i])cover(c,images[i],q.x,q.y,q.w,q.h,transformFor(t,i,edits));else placeholder(c,q,i)});if(t.layer!=='top'&&t.image)c.drawImage(t.image,0,0,w,h);return}c.save();c.scale(canvas.width/W,canvas.height/H);if(t.custom){c.fillStyle='#fff';c.fillRect(0,0,W,H);t.slots.forEach((a,i)=>{c.save();c.beginPath();c.rect(a.x,a.y,a.w,a.h);c.clip();if(images[i])cover(c,images[i],a.x,a.y,a.w,a.h,transformFor(t,i,edits));else placeholder(c,a,i);c.restore()});c.drawImage(t.image,0,0,W,H);c.restore();return}c.fillStyle=t.bg;c.fillRect(0,0,W,H);if(specialKinds.includes(t.kind)){special(c,t.kind,72,49,38);special(c,t.kind,528,49,38);special(c,t.kind,300,1750,32)}if(t.kind!=='classic'){for(let i=0;i<42;i++){let y=24+i*43,x=i%2?18:582;shape(c,t.kind,x,y,8+i%3*3,i%3===0?t.ink:t.accent)}}c.textAlign='center';c.fillStyle=t.ink;c.font='900 38px "Malgun Gothic",sans-serif';c.fillText('jaewon4cut',300,65);if(!specialKinds.includes(t.kind)){shape(c,t.kind,88,54,22,t.accent);shape(c,t.kind,512,54,22,t.accent);}slots.forEach((s,i)=>{c.fillStyle=t.kind==='classic'?'#f8f8f8':'#fff';c.fillRect(s.x-5,s.y-5,s.w+10,s.h+10);if(images[i])cover(c,images[i],s.x,s.y,s.w,s.h,transformFor(t,i,edits));else placeholder(c,s,i)});c.fillStyle=t.ink;c.font='bold 32px "Malgun Gothic",sans-serif';c.fillText(t.cat==='크리스마스'?'MERRY CHRISTMAS':t.cat==='생일'?'HAPPY BIRTHDAY':t.cat==='포켓몬'?'오늘의 모험!':'오늘도 함께, 행복한 순간',300,1650);c.font='500 25px sans-serif';if(conf.date){let d=new Date();c.fillText(sample?'HAPPY DAY':`${d.getFullYear()}.${String(d.getMonth()+1).padStart(2,'0')}.${String(d.getDate()).padStart(2,'0')}`,300,1698)}shape(c,t.kind,245,1750,16,t.accent);shape(c,t.kind,300,1750,20,t.accent);shape(c,t.kind,355,1750,16,t.accent);c.restore()}
+function renderFrames(id){let el=$(id);el.replaceChildren();let items=category==='추천'?conf.recommended.map(fid=>{let i=themes.findIndex(t=>t.id===fid);return i<0?null:[themes[i],i]}).filter(Boolean):themes.map((t,i)=>[t,i]).filter(([t])=>category==='전체'||t.cat===category);if(id==='frameList'&&screen==='choose'){if(items.length&&!items.some(([t,i])=>i===selected))selected=items[0][1];$('goShoot').disabled=!items.length;$('uploadStart').disabled=!items.length;}if(!items.length){let msg=document.createElement('div');msg.className='emptyFrames';let p=document.createElement('p');p.textContent=category==='추천'?'아직 추천 프레임이 없어요. 직원 관리에서 추천할 프레임을 선택해 주세요.':'이 메뉴에 등록된 프레임이 없어요.';let btn=document.createElement('button');btn.className='secondary';btn.textContent='전체 프레임 보기';btn.onclick=()=>{category='전체';renderFilters();renderFrames('frameList');renderFrames('resultFrames')};msg.append(p,btn);el.append(msg);return;}items.forEach(([t,i])=>{let b=document.createElement('button');b.className='frame'+(i===selected?' chosen':'');b.setAttribute('aria-pressed',String(i===selected));let can=document.createElement('canvas');can.height=450;can.width=Math.round(450*(t.ratio||1/3));draw(can,i,[],true);let name=document.createElement('span');name.textContent=t.name;let check=document.createElement('span');check.className='check';check.textContent=i===selected?'✓ 선택됨':' ';b.append(can,name,check);b.disabled=id==='resultFrames'&&screen==='result'&&hasSavedCuts()&&i!==selected;b.onclick=()=>{if(screen==='result'&&hasSavedCuts()&&i!==selected)return;selected=i;renderFrames('frameList');renderFrames('resultFrames');if(screen==='result')renderResult();speak(t.name)};el.append(b)})}
 function renderFilters(){for(const id of ['filters','resultFilters']){$(id).replaceChildren();for(const cat of ['추천','전체','디지몬','망곰이','스누피','도라에몽','짱구','텔레토비','포켓몬','치이카와','잔망루피','주토피아','크리스마스','생일','계절','기본','직원 등록']){let b=document.createElement('button');b.className='filter'+(category===cat?' active':'');b.textContent=cat;b.onclick=()=>{category=cat;renderFilters();renderFrames('frameList');renderFrames('resultFrames')};$(id).append(b)}}}
 async function refreshCameras(){const sel=$('cameraSelect');if(!navigator.mediaDevices?.enumerateDevices)return;try{let ds=(await navigator.mediaDevices.enumerateDevices()).filter(d=>d.kind==='videoinput');sel.replaceChildren(new Option('기본 카메라',''));for(let [i,d] of ds.entries()){if(d.deviceId)sel.append(new Option(d.label||`카메라 ${i+1}`,d.deviceId))}if([...sel.options].some(o=>o.value===conf.cameraId))sel.value=conf.cameraId;else sel.value='';}catch(e){}}
 function stopCamera(){token++;running=false;manualBusy=false;cameraReady=false;if(stream){stream.getTracks().forEach(t=>t.stop());stream=null}stopLive();$('video').srcObject=null;$('video').hidden=true;$('countdown').hidden=true;$('start').disabled=true;$('manualCapture').disabled=true;$('liveUndo').disabled=!photos.length;$('cancelShoot').hidden=true;syncFullscreenCapture();}
 function show(name){if(screen==='shoot'&&name!=='shoot')stopCamera();screen=name;['choose','shoot','result'].forEach(s=>$(s).hidden=s!==name);syncDisplayScreen(name);window.scrollTo(0,0)}
 function home(){if((running||photos.length)&&!confirm('처음으로 돌아갈까요? 저장하지 않은 사진은 사라집니다.'))return;stopCamera();photos=[];photoEdits.clear();if('speechSynthesis'in window)speechSynthesis.cancel();show('choose');category='추천';selectFirstRecommendation();$('saveStatus').textContent='';renderFilters();renderFrames('frameList');renderFrames('resultFrames');if(printURL){URL.revokeObjectURL(printURL);printURL=''}$('printArea').replaceChildren()}
-function thumbs(){let total=shotTotal(),el=$('thumbs');el.replaceChildren();for(let i=0;i<total;i++){let d=document.createElement('div');d.className='thumb'+(i===photos.length?' next':'');if(photos[i]){let im=document.createElement('img');im.src=photos[i].src;im.alt=`${i+1}번째 사진`;d.append(im)}else d.textContent=i+1;el.append(d)}$('progress').textContent=`${photos.length} / ${total}장`;if(screen==='shoot'&&captureMode==='live')updateLiveControls()}
+function thumbs(){let total=shotTotal(),el=$('thumbs');el.replaceChildren();for(let i=0;i<total;i++){let d=document.createElement('div');d.className='thumb'+(i===photos.length?' next':'');if(photos[i]){let im=document.createElement('img');im.src=isSavedCut(photos[i])?photos[i].patch.toDataURL():photos[i].src;im.alt=`${i+1}번째 사진`;d.append(im)}else d.textContent=i+1;el.append(d)}$('progress').textContent=`${photos.length} / ${total}장`;if(screen==='shoot'&&captureMode==='live')updateLiveControls()}
 async function openCamera(){if(captureMode!=='live')return;stopCamera();let my=token;$('cameraError').hidden=true;$('retryCamera').hidden=true;$('cameraNote').hidden=false;$('cameraNote').textContent='📷 카메라를 준비하고 있어요.';try{if(!navigator.mediaDevices?.getUserMedia)throw Error('unsupported');let s=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1920},height:{ideal:1080},...(conf.cameraId?{deviceId:{exact:conf.cameraId}}:mobileDevice?{facingMode:{ideal:conf.facing||'user'}}:{})},audio:false});if(my!==token||screen!=='shoot'){s.getTracks().forEach(t=>t.stop());return}stream=s;let v=$('video');v.hidden=false;v.muted=true;v.playsInline=true;v.srcObject=s;await v.play();if(my!==token||screen!=='shoot'||captureMode!=='live')return;v.hidden=false;v.style.transform=conf.mirror?'scaleX(-1)':'none';await refreshCameras();if(my!==token||screen!=='shoot')return;$('cameraNote').hidden=true;cameraReady=true;startLive();updateLiveControls();stream.getVideoTracks()[0].addEventListener('ended',()=>{if(stream===s&&screen==='shoot'){stopCamera();cameraProblem()}});speak('카메라를 보고 촬영 시작 버튼을 눌러 주세요.')}catch(e){if(my===token&&screen==='shoot'){stopCamera();cameraProblem(e)}}}
 function cameraProblem(e){$('cameraNote').hidden=false;$('cameraNote').textContent='카메라 연결이 필요해요.';$('cameraError').hidden=false;let secure=!!navigator.mediaDevices?.getUserMedia;$('cameraError').textContent=!secure?'이 주소에서는 실시간 카메라가 허용되지 않아요. 아이폰은 Safari, 안드로이드는 Chrome에서 HTTPS 웹 주소를 직접 열어 주세요.':e?.name==='NotAllowedError'?'카메라 권한이 차단되어 있습니다. Safari/Chrome의 사이트 카메라 권한을 허용한 다음 다시 연결해 주세요.':'카메라를 연결하지 못했어요. 다른 앱의 카메라를 종료하고 다시 연결해 주세요.';$('retryCamera').hidden=!secure;$('liveCameraStatus').textContent='카메라 대기 중';updateLiveControls()}
 function beginShoot(){photos=[];photoEdits.clear();show('shoot');thumbs();switchMode('live',true)}
 const sleep=ms=>new Promise(r=>setTimeout(r,ms));function loadImage(src){return new Promise((resolve,reject)=>{let im=new Image();im.onload=()=>resolve(im);im.onerror=reject;im.src=src})}
 async function capture(){let v=$('video');if(!v.videoWidth)throw Error('no camera');let c=document.createElement('canvas');c.width=v.videoWidth;c.height=v.videoHeight;let ctx=c.getContext('2d');if(conf.mirror){ctx.translate(c.width,0);ctx.scale(-1,1)}ctx.drawImage(v,0,0,c.width,c.height);return loadImage(c.toDataURL('image/jpeg',.98))}
 async function startSequence(){if(!cameraReady||running||manualBusy)return;running=true;let my=++token,total=shotTotal();photoEdits.clear();thumbs();updateLiveControls();$('start').disabled=true;$('cancelShoot').hidden=false;$('uploadShoot').disabled=true;$('settingsBtn').disabled=true;$('adminBtn').disabled=true;$('cameraSelect').disabled=true;$('refreshCamera').disabled=true;try{for(let i=photos.length;i<total;i++){if(my!==token)return;$('shootSub').textContent=`${i+1}번째 사진을 찍어요!`;speak(`${i+1}번째 사진, 준비!`);for(let n=Number(conf.delay);n>=1;n--){if(my!==token)return;$('countdown').hidden=false;$('countdown').textContent=n;if(n<=3)speak(String(n));await sleep(1000)}if(my!==token)return;$('countdown').hidden=true;$('flash').classList.remove('go');void $('flash').offsetWidth;$('flash').classList.add('go');let im=await capture();if(my!==token)return;photos.push(im);thumbs();await sleep(750);if(my!==token)return;$('countdown').hidden=true;}if(my===token){show('result');renderResult();speak('사진 완성!')}}catch(e){if(my===token){stopCamera();cameraProblem()}}finally{if(my===token||!running){running=false;$('cancelShoot').hidden=true;$('uploadShoot').disabled=false;$('settingsBtn').disabled=false;$('adminBtn').disabled=false;$('cameraSelect').disabled=false;$('refreshCamera').disabled=false;$('start').disabled=!cameraReady;updateLiveControls();}}}
-function renderResult(){let can=$('finalCanvas'),ratio=themes[selected].ratio||1/3;can.height=1800;can.width=Math.round(1800*ratio);draw(can,selected,photos,false,photoEdits.get(themes[selected].id));$('editPhotos').disabled=!photos.length;$('saveStatus').textContent='';$('swapTip').hidden=!conf.allowSwap;renderFrames('resultFrames')}
+function renderResult(){let can=$('finalCanvas'),ratio=themes[selected].ratio||1/3;can.height=1800;can.width=Math.round(1800*ratio);draw(can,selected,photos,false,photoEdits.get(themes[selected].id));$('editPhotos').disabled=!photos.length;$('saveStatus').textContent='';$('resultSub').textContent=hasSavedCuts()?'저장한 네컷에서 가져온 컷을 적용했어요.':'프레임을 바꿔도 사진은 그대로예요.';$('swapTip').hidden=!conf.allowSwap&&!hasSavedCuts();$('swapTip').textContent=hasSavedCuts()?'저장한 네컷에서 가져온 사진이 있습니다. 같은 프레임에서만 사용할 수 있어요. 다른 프레임을 선택하려면 사진 수정에서 가져온 컷을 원래 사진으로 복원하거나 일반 사진으로 교체하세요.':'원하면 아래에서 다른 프레임을 눌러 같은 사진을 바로 바꿔볼 수 있어요.';renderFrames('resultFrames')}
 function requestUpload(){if(running||nativeBusy||manualBusy)return;uploadOrigin=screen;$('files').value='';$('files').click()}
 async function decodePhotoFile(f,mirror=false){let url=URL.createObjectURL(f);try{let im=await loadImage(url);let iw=im.naturalWidth||im.width,ih=im.naturalHeight||im.height;if(!iw||!ih)throw Error('invalid image dimensions');let c=makeCanvas(1,1),scale=Math.min(1,2400/Math.max(iw,ih));c.width=Math.max(1,Math.round(iw*scale));c.height=Math.max(1,Math.round(ih*scale));let ctx=c.getContext('2d');if(mirror){ctx.translate(c.width,0);ctx.scale(-1,1)}ctx.drawImage(im,0,0,c.width,c.height);let out=await loadImage(c.toDataURL('image/jpeg',.95));c.width=c.height=1;return out}finally{URL.revokeObjectURL(url)}}
 $('files').onchange=async e=>{let fs=[...e.target.files],total=shotTotal();if(!fs.length||nativeBusy)return;if(fs.length!==total){alert(`사진을 정확히 ${total}장 선택해 주세요.`);return}let current=screen,my=token;nativeBusy=true;try{let loaded=[];for(const f of fs)loaded.push(await decodePhotoFile(f));if(screen!==current||token!==my||running)return;photoEdits.clear();photos=loaded;show('result');renderResult();speak('사진 완성!')}catch(e){alert('사진을 읽지 못했습니다. JPG 또는 PNG로 저장한 사진을 사용해 주세요.')}finally{nativeBusy=false}};
@@ -347,7 +478,7 @@ function previewCell(t,i){
  }
  return {x:Math.max(0,left),y:Math.max(0,top),w:Math.min(1,right)-Math.max(0,left),h:Math.min(1,bottom)-Math.max(0,top)};
 }
-function renderLive(){if(!cameraReady||screen!=='shoot')return;let v=$('video'),t=themes[selected],total=shotTotal();if(!v.videoWidth||!t)return;let rawW=Math.min(1920,v.videoWidth),rawH=Math.round(rawW*v.videoHeight/v.videoWidth);if(liveRaw.width!==rawW||liveRaw.height!==rawH){liveRaw.width=rawW;liveRaw.height=rawH}let c=liveRaw.getContext('2d');c.setTransform(conf.mirror?-1:1,0,0,1,conf.mirror?rawW:0,0);c.drawImage(v,0,0,rawW,rawH);let i=Math.min(photos.length,total-1),arr=photos.slice();if(photos.length<total)arr[i]=liveRaw;let h=mobileDevice?1080:1800,w=Math.round(h*(t.ratio||1/3));if(liveComposite.width!==w||liveComposite.height!==h){liveComposite.width=w;liveComposite.height=h}draw(liveComposite,selected,arr);let q=previewCell(t,i);let crop=$('liveCrop'),full=$('liveFull'),x=Math.max(0,Math.floor(q.x*w)),y=Math.max(0,Math.floor(q.y*h)),cw=Math.min(w-x,Math.max(1,Math.ceil((q.x+q.w)*w)-x)),ch=Math.min(h-y,Math.max(1,Math.ceil((q.y+q.h)*h)-y));if(crop.width!==cw||crop.height!==ch){crop.width=cw;crop.height=ch}crop.getContext('2d').drawImage(liveComposite,x,y,cw,ch,0,0,cw,ch);let fh=620,fw=Math.round(fh*w/h);if(full.width!==fw||full.height!==fh){full.width=fw;full.height=fh}let fc=full.getContext('2d');fc.drawImage(liveComposite,0,0,fw,fh);fc.strokeStyle='#8a64ff';fc.lineWidth=3;fc.strokeRect(Math.max(1.5,q.x*fw),Math.max(1.5,q.y*fh),Math.min(fw-1.5,(q.x+q.w)*fw)-Math.max(1.5,q.x*fw),Math.min(fh-1.5,(q.y+q.h)*fh)-Math.max(1.5,q.y*fh));$('liveLabel').textContent=photos.length>=total?'촬영 완료':`${i+1}번째 사진 · 전체 프레임`}
+function renderLive(){if(!cameraReady||screen!=='shoot')return;let v=$('video'),t=themes[selected],total=shotTotal();if(!v.videoWidth||!t)return;let rawW=Math.min(1920,v.videoWidth),rawH=Math.round(rawW*v.videoHeight/v.videoWidth);if(liveRaw.width!==rawW||liveRaw.height!==rawH){liveRaw.width=rawW;liveRaw.height=rawH}let c=liveRaw.getContext('2d');c.setTransform(conf.mirror?-1:1,0,0,1,conf.mirror?rawW:0,0);c.drawImage(v,0,0,rawW,rawH);let i=Math.min(photos.length,total-1),arr=photos.slice();if(photos.length<total)arr[i]=liveRaw;let h=presentationActive?(mobileDevice?1800:2160):(mobileDevice?1080:1800),w=Math.round(h*(t.ratio||1/3));if(liveComposite.width!==w||liveComposite.height!==h){liveComposite.width=w;liveComposite.height=h}draw(liveComposite,selected,arr);let q=previewCell(t,i);let crop=$('liveCrop'),full=$('liveFull'),x=Math.max(0,Math.floor(q.x*w)),y=Math.max(0,Math.floor(q.y*h)),cw=Math.min(w-x,Math.max(1,Math.ceil((q.x+q.w)*w)-x)),ch=Math.min(h-y,Math.max(1,Math.ceil((q.y+q.h)*h)-y));if(crop.width!==cw||crop.height!==ch){crop.width=cw;crop.height=ch}crop.getContext('2d').drawImage(liveComposite,x,y,cw,ch,0,0,cw,ch);let fh=presentationActive?900:620,fw=Math.round(fh*w/h);if(full.width!==fw||full.height!==fh){full.width=fw;full.height=fh}let fc=full.getContext('2d');fc.drawImage(liveComposite,0,0,fw,fh);fc.strokeStyle='#8a64ff';fc.lineWidth=3;fc.strokeRect(Math.max(1.5,q.x*fw),Math.max(1.5,q.y*fh),Math.min(fw-1.5,(q.x+q.w)*fw)-Math.max(1.5,q.x*fw),Math.min(fh-1.5,(q.y+q.h)*fh)-Math.max(1.5,q.y*fh));$('liveLabel').textContent=photos.length>=total?'촬영 완료':`${i+1}번째 사진 · 전체 프레임`;fitTVPreview()}
 function selectFirstRecommendation(){let first=conf.recommended.map(id=>themes.findIndex(t=>t.id===id)).find(i=>i>=0);if(first!==undefined)selected=first;}
 function syncFrames(){if(selected>=themes.length)selected=0;if(category!=='추천'&&category!=='전체'&&!themes.some(t=>t.cat===category))category='전체';renderFilters();renderFrames('frameList');renderFrames('resultFrames');if(screen==='result')renderResult();renderCustomList();if(screen==='shoot'&&cameraReady)renderLive()}
 let draftRatio=1/3,draftReset=null,draftTransforms=defaultTransforms({}),draftDownloadBusy=false;draftSlots=normalizedSlots({});
@@ -374,11 +505,17 @@ $('downloadTemplate').onclick=()=>{let can=document.createElement('canvas');can.
 
 let editDraft=null,editImages=null,editOriginalImages=null,editFrameId=null,editSlot=0,editDrag=null;
 let editCameraStream=null,editCameraTimer=0,editCameraToken=0,editCameraReady=false,editPhotoBusy=false,editFileRequest=null;
+let editSavedRequest=null,editSavedPending=null;
 let editCameraRaw=makeCanvas(1,1),editCameraFull=makeCanvas(1,1);
 function editRetakeOpen(){return !$('editRetakeBox').hidden}
-function setEditBusy(flag){editPhotoBusy=flag;for(const id of ['editRetakePhoto','editReplacePhoto','applyEditPhotos'])$(id).disabled=flag;for(const b of $('editSlotButtons').children)b.disabled=flag;setEditRestoreState()}
-function setEditRestoreState(){ $('editRestorePhoto').disabled=editPhotoBusy||!editImages||editImages[editSlot]===editOriginalImages?.[editSlot] }
-function stopEditCamera(){editCameraToken++;clearInterval(editCameraTimer);editCameraTimer=0;editCameraReady=false;if(editCameraStream){editCameraStream.getTracks().forEach(t=>t.stop());editCameraStream=null}const v=$('editRetakeVideo');v.srcObject=null;$('editRetakeShot').disabled=true;$('editRetakeBox').hidden=true;$('editPositionControls').hidden=false}
+function setEditBusy(flag){editPhotoBusy=flag;for(const id of ['editRetakePhoto','editReplacePhoto','editSavedCut','applyEditPhotos'])$(id).disabled=flag;for(const b of $('editSlotButtons').children)b.disabled=flag;setEditRestoreState()}
+function setEditRestoreState(){
+ const im=editImages?.[editSlot],original=editOriginalImages?.[editSlot];
+ $('editRestorePhoto').disabled=editPhotoBusy||!im||(im===original&&!isSavedCut(im));
+ $('editRestorePhoto').textContent=isSavedCut(im)&&im===original?'가져오기 전 사진 복원':'원래 사진으로 복원';
+ $('editSavedConfirm').disabled=editPhotoBusy||!editSavedPending;
+}
+function stopEditCamera(){editCameraToken++;clearInterval(editCameraTimer);editCameraTimer=0;editCameraReady=false;if(editCameraStream){editCameraStream.getTracks().forEach(t=>t.stop());editCameraStream=null}const v=$('editRetakeVideo');v.srcObject=null;$('editRetakeShot').disabled=true;$('editRetakeBox').hidden=true;syncEditSavedUI()}
 function editCapturePreview(){if(!editCameraReady||!editDraft||!editRetakeOpen())return;const t=editTarget(),v=$('editRetakeVideo');if(!t||!v.videoWidth||!v.videoHeight)return;
  let w=Math.min(1280,v.videoWidth),h=Math.max(1,Math.round(w*v.videoHeight/v.videoWidth));if(editCameraRaw.width!==w||editCameraRaw.height!==h){editCameraRaw.width=w;editCameraRaw.height=h}
  let raw=editCameraRaw.getContext('2d');raw.setTransform(conf.mirror?-1:1,0,0,1,conf.mirror?w:0,0);raw.drawImage(v,0,0,w,h);
@@ -386,40 +523,125 @@ function editCapturePreview(){if(!editCameraReady||!editDraft||!editRetakeOpen()
  let arr=editImages.slice(),trans=editDraft.slice();arr[editSlot]=editCameraRaw;trans[editSlot]=defaultTransforms(t)[editSlot];draw(editCameraFull,themes.indexOf(t),arr,false,trans);let q=previewCell(t,editSlot),x=Math.floor(q.x*fw),y=Math.floor(q.y*fh),cw=Math.max(1,Math.min(fw-x,Math.ceil((q.x+q.w)*fw)-x)),ch=Math.max(1,Math.min(fh-y,Math.ceil((q.y+q.h)*fh)-y));
  let can=$('editRetakeCanvas');if(can.width!==cw||can.height!==ch){can.width=cw;can.height=ch}can.getContext('2d').drawImage(editCameraFull,x,y,cw,ch,0,0,cw,ch)
 }
-async function startEditCamera(){if(!editDraft||editPhotoBusy)return;stopEditCamera();$('editPhotoStatus').textContent='';$('editRetakeBox').hidden=false;$('editPositionControls').hidden=true;$('editRetakeStatus').textContent='카메라를 연결하는 중…';let my=editCameraToken;
+async function startEditCamera(){if(!editDraft||editPhotoBusy)return;clearSavedPicker();stopEditCamera();$('editPhotoStatus').textContent='';$('editRetakeBox').hidden=false;$('editPositionControls').hidden=true;$('editRetakeStatus').textContent='카메라를 연결하는 중…';let my=editCameraToken;
  try{if(!navigator.mediaDevices?.getUserMedia)throw Error('camera unavailable');let stream=await navigator.mediaDevices.getUserMedia({video:{width:{ideal:1920},height:{ideal:1080},...(conf.cameraId?{deviceId:{exact:conf.cameraId}}:{facingMode:{ideal:conf.facing||'user'}})},audio:false});
  if(my!==editCameraToken||!editDraft){stream.getTracks().forEach(t=>t.stop());return}editCameraStream=stream;let v=$('editRetakeVideo');v.muted=true;v.playsInline=true;v.srcObject=stream;await v.play();if(my!==editCameraToken||!editDraft)return;editCameraReady=true;$('editRetakeStatus').textContent=(editSlot+1)+'번 사진만 다시 찍습니다.';$('editRetakeShot').disabled=false;editCapturePreview();editCameraTimer=setInterval(editCapturePreview,100);
  stream.getVideoTracks()[0]?.addEventListener('ended',()=>{if(my===editCameraToken){stopEditCamera();$('editPhotoStatus').textContent='카메라 연결이 종료됐습니다. 다시 찍거나 다른 사진을 선택해 주세요.'}})
  }catch(err){if(my!==editCameraToken)return;if(editCameraStream){editCameraStream.getTracks().forEach(t=>t.stop());editCameraStream=null}editCameraReady=false;$('editRetakeStatus').textContent='카메라에 연결하지 못했습니다. 권한을 확인하거나 아래 기본 카메라 / 사진 선택을 이용하세요.'}
 }
-function stageEditPhoto(i,im){if(!editDraft||!editImages||i<0||i>=editImages.length||!im)return false;editImages[i]=im;editDraft[i]=defaultTransforms(editTarget())[i];editSlot=i;stopEditCamera();updateEditControls();renderPhotoEditor();$('editPhotoStatus').textContent=(i+1)+'번 사진을 교체했습니다. 수정 완료를 누르면 적용됩니다.';return true}
+function stageEditPhoto(i,im){if(!editDraft||!editImages||i<0||i>=editImages.length||!im)return false;clearSavedPicker();editImages[i]=im;editDraft[i]=defaultTransforms(editTarget())[i];editSlot=i;stopEditCamera();updateEditControls();renderPhotoEditor();$('editPhotoStatus').textContent=(i+1)+'번 사진을 교체했습니다. 수정 완료를 누르면 적용됩니다.';return true}
 async function takeEditPhoto(){if(!editCameraReady||!editDraft||editPhotoBusy)return;let v=$('editRetakeVideo'),my=editCameraToken,i=editSlot,session=editDraft;setEditBusy(true);$('editRetakeShot').disabled=true;
  try{if(!v.videoWidth||!v.videoHeight)throw Error('camera not ready');let c=makeCanvas(v.videoWidth,v.videoHeight),ctx=c.getContext('2d');if(conf.mirror){ctx.translate(c.width,0);ctx.scale(-1,1)}ctx.drawImage(v,0,0,c.width,c.height);let im=await loadImage(c.toDataURL('image/jpeg',.98));if(my!==editCameraToken||!editDraft)return;stageEditPhoto(i,im)}catch(e){if(my===editCameraToken)$('editRetakeStatus').textContent='사진 촬영에 실패했습니다. 다시 시도해 주세요.'}finally{if(session===editDraft){setEditBusy(false);if(editCameraReady)$('editRetakeShot').disabled=false}}
 }
-function requestEditFile(native=false){if(!editDraft||editPhotoBusy)return;let input=$(native?'editNativeFile':'editPhotoFile');if(native)input.setAttribute('capture',conf.facing==='environment'?'environment':'user');editFileRequest={draft:editDraft,index:editSlot,native};input.value='';input.click()}
+function requestEditFile(native=false){if(!editDraft||editPhotoBusy)return;clearSavedPicker();let input=$(native?'editNativeFile':'editPhotoFile');if(native)input.setAttribute('capture',conf.facing==='environment'?'environment':'user');editFileRequest={draft:editDraft,index:editSlot,native};input.value='';input.click()}
 async function receiveEditFile(e){let file=e.target.files?.[0],request=editFileRequest;editFileRequest=null;if(!file||!request||request.draft!==editDraft||editPhotoBusy)return;setEditBusy(true);$('editPhotoStatus').textContent='사진을 불러오는 중…';try{let image=await decodePhotoFile(file,request.native&&conf.mirror);if(request.draft===editDraft)stageEditPhoto(request.index,image)}catch(e){if(request.draft===editDraft)$('editPhotoStatus').textContent='사진을 불러오지 못했습니다. JPG, PNG 등 지원되는 이미지로 다시 선택해 주세요.'}finally{if(request.draft===editDraft)setEditBusy(false)}}
 $('editRetakePhoto').onclick=startEditCamera;$('editRetakeShot').onclick=takeEditPhoto;$('editRetakeCancel').onclick=()=>{stopEditCamera();$('editPhotoStatus').textContent='재촬영을 취소했습니다.'};$('editNativeShot').onclick=()=>requestEditFile(true);$('editReplacePhoto').onclick=()=>requestEditFile(false);$('editPhotoFile').onchange=receiveEditFile;$('editNativeFile').onchange=receiveEditFile;
-$('editRestorePhoto').onclick=()=>{if(editImages&&editOriginalImages&&!editPhotoBusy){editImages[editSlot]=editOriginalImages[editSlot];editDraft[editSlot]=cleanTransform(photoEdits.get(editFrameId)?.[editSlot]||defaultTransforms(editTarget())[editSlot]);stopEditCamera();updateEditControls();renderPhotoEditor();$('editPhotoStatus').textContent='원래 사진으로 복원했습니다.'}};
+$('editRestorePhoto').onclick=()=>{if(editImages&&editOriginalImages&&!editPhotoBusy){const im=editImages[editSlot],orig=editOriginalImages[editSlot];clearSavedPicker();if(isSavedCut(im)&&im===orig){editImages[editSlot]=im.original;editDraft[editSlot]=cleanTransform(im.originalTransform)}else{editImages[editSlot]=orig;editDraft[editSlot]=cleanTransform(photoEdits.get(editFrameId)?.[editSlot]||defaultTransforms(editTarget())[editSlot])}stopEditCamera();updateEditControls();renderPhotoEditor();$('editPhotoStatus').textContent='원래 사진으로 복원했습니다.'}};
+// The input is an exported, already-flattened strip. Keep it private on the device.
+function syncEditSavedUI(){
+ const pending=!!editSavedPending,retake=editRetakeOpen(),locked=isSavedCut(editImages?.[editSlot]);
+ $('editSavedBox').hidden=!pending;
+ $('editSavedNotice').hidden=!(locked&&!pending&&!retake);
+ $('editPositionControls').hidden=retake||pending||locked;
+}
+function clearSavedPicker(){
+ editSavedRequest=null;editSavedPending=null;
+ for(const id of ['editSavedFull','editSavedPreview']){const c=$(id);c.width=c.height=1}
+ syncEditSavedUI();
+}
+function requestSavedCut(){
+ if(!editDraft||editPhotoBusy)return;
+ clearSavedPicker();stopEditCamera();
+ editSavedRequest={draft:editDraft,index:editSlot,frameId:editFrameId};
+ const input=$('editSavedCutFile');input.value='';input.click();
+}
+function savedSourceMatchesRatio(im,t){
+ const w=im.naturalWidth||im.width,h=im.naturalHeight||im.height,ratio=t.ratio||1/3;
+ return w>0&&h>0&&Math.abs(w-h*ratio)<=Math.max(3,w*.015);
+}
+async function decodeSavedStrip(file){
+ const url=URL.createObjectURL(file);
+ try{const im=await loadImage(url);const w=im.naturalWidth||im.width,h=im.naturalHeight||im.height;if(!w||!h)throw Error('invalid');
+ const k=Math.min(1,3200/Math.max(w,h)),c=makeCanvas(Math.max(1,Math.round(w*k)),Math.max(1,Math.round(h*k)));c.getContext('2d').drawImage(im,0,0,c.width,c.height);return c;
+ }finally{URL.revokeObjectURL(url)}
+}
+// A rough comparison of the non-photo background rejects obvious wrong-frame
+// choices without depending on dates, image compression, or file metadata.
+function savedFrameMatchWarning(source,t){
+ const h=240,w=Math.max(1,Math.round(h*(t.ratio||1/3))),a=makeCanvas(w,h),b=makeCanvas(w,h);
+ a.getContext('2d').drawImage(source,0,0,w,h);drawBase(b,themes.indexOf(t),[],true,null);
+ const pa=a.getContext('2d').getImageData(0,0,w,h).data,pb=b.getContext('2d').getImageData(0,0,w,h).data,slots=normalizedSlots(t);
+ let n=0,bad=0;
+ for(let y=3;y<h-3;y+=3)for(let x=3;x<w-3;x+=3){
+  // Skip the caption/date area for basic procedural frames.
+  if(!t.art&&!t.custom&&y>h*.84)continue;
+  const u=x/w,v=y/h;
+  if(slots.some(q=>u>q.x-.014&&u<q.x+q.w+.014&&v>q.y-.014&&v<q.y+q.h+.014))continue;
+  const i=(y*w+x)*4,d=(Math.abs(pa[i]-pb[i])+Math.abs(pa[i+1]-pb[i+1])+Math.abs(pa[i+2]-pb[i+2]))/3;
+  n++;if(d>42)bad++;
+ }
+ return n>50&&bad/n>.45;
+}
+function previewSavedStrip(source,t,index){
+ const q=normalizedSlots(t)[index],rect=savedCutRect(q,source.width,source.height),patch=makeCanvas(rect.w,rect.h);
+ patch.getContext('2d').putImageData(source.getContext('2d').getImageData(rect.x,rect.y,rect.w,rect.h),0,0);
+ const preview=$('editSavedPreview');preview.width=patch.width;preview.height=patch.height;preview.getContext('2d').drawImage(patch,0,0);
+ const full=$('editSavedFull');full.height=Math.min(1080,source.height);full.width=Math.max(1,Math.round(source.width*full.height/source.height));
+ const ctx=full.getContext('2d');ctx.drawImage(source,0,0,full.width,full.height);const r=savedCutRect(q,full.width,full.height);
+ ctx.lineWidth=5;ctx.strokeStyle='#fff';ctx.strokeRect(r.x,r.y,r.w,r.h);ctx.lineWidth=3;ctx.strokeStyle='#7c4dff';ctx.strokeRect(r.x,r.y,r.w,r.h);
+ return patch;
+}
+async function receiveSavedCut(e){
+ const file=e.target.files?.[0],req=editSavedRequest;editSavedRequest=null;
+ if(!file||!req||req.draft!==editDraft||editPhotoBusy)return;
+ setEditBusy(true);$('editPhotoStatus').textContent='저장한 네컷을 불러오는 중…';
+ try{
+  const source=await decodeSavedStrip(file);
+  if(req.draft!==editDraft||req.frameId!==editFrameId||req.index!==editSlot)return;
+  const t=editTarget();
+  if(!t||!savedSourceMatchesRatio(source,t)){$('editPhotoStatus').textContent='현재 프레임과 이미지 비율이 다릅니다. 같은 프레임으로 저장한 네컷 원본 PNG 또는 JPG를 선택해 주세요.';return}
+  const patch=previewSavedStrip(source,t,req.index);
+  editSavedPending={draft:req.draft,frameId:req.frameId,index:req.index,patch,warning:savedFrameMatchWarning(source,t)};
+  $('editSavedTitle').textContent=t.name+' · '+(req.index+1)+'번 컷';
+  $('editSavedPreviewLabel').textContent=(req.index+1)+'번 가져올 사진';
+  $('editSavedConfirm').textContent=(req.index+1)+'번 컷 가져오기';
+  $('editSavedWarning').textContent=editSavedPending.warning?'프레임 배경이 다르게 보입니다. 같은 프레임인지 반드시 확인하세요.':'';
+  $('editPhotoStatus').textContent='';syncEditSavedUI();$('editSavedBox').scrollIntoView?.({block:'nearest',behavior:'smooth'});
+ }catch(err){if(req.draft===editDraft)$('editPhotoStatus').textContent='저장 이미지가 열리지 않습니다. PNG 또는 JPG로 다시 선택해 주세요.'}
+ finally{if(req.draft===editDraft)setEditBusy(false)}
+}
+function applySavedCut(){
+ const p=editSavedPending;
+ if(!p||editPhotoBusy||p.draft!==editDraft||p.index!==editSlot||p.frameId!==editFrameId)return;
+ if(p.warning&&!confirm('현재 프레임과 배경이 다르게 보입니다. 동일한 프레임인지 확인했나요?'))return;
+ const old=editImages[p.index],original=isSavedCut(old)?old.original:old,originalTransform=isSavedCut(old)?old.originalTransform:cleanTransform(editDraft[p.index]);
+ const marker={savedCut:true,patch:p.patch,frameId:p.frameId,index:p.index,original,originalTransform};
+ editImages[p.index]=marker;editDraft[p.index]=cleanTransform(originalTransform);
+ clearSavedPicker();stopEditCamera();updateEditControls();renderPhotoEditor();
+ $('editPhotoStatus').textContent=(p.index+1)+'번 컷을 가져왔습니다. 수정 완료를 누르면 적용됩니다.';
+}
+$('editSavedCut').onclick=requestSavedCut;$('editSavedCutFile').onchange=receiveSavedCut;
+$('editSavedConfirm').onclick=applySavedCut;$('editSavedCancel').onclick=()=>{clearSavedPicker();updateEditControls();$('editPhotoStatus').textContent='가져오기를 취소했습니다.'};
 function editTarget(){return themes.find(t=>t.id===editFrameId)}
-function editSelect(i){if(!editDraft||editPhotoBusy||i>=editImages.length||i>=editDraft.length||i<0)return;if(i!==editSlot){stopEditCamera();$('editPhotoStatus').textContent=''}editSlot=i;updateEditControls();renderPhotoEditor()}
-function updateEditControls(){let a=editDraft[editSlot];if(!a)return;for(const [id,key] of [['editZoom','zoom'],['editX','x'],['editY','y']]){$(id).value=a[key];$(id+'Value').textContent=key==='zoom'?Math.round(a[key])+'%':Math.round(a[key])}for(let [i,b] of [...$('editSlotButtons').children].entries()){b.classList.toggle('active',i===editSlot);b.setAttribute('aria-pressed',String(i===editSlot))}setEditRestoreState()}
-function renderPhotoEditor(){let t=editTarget();if(!t||!editDraft)return;let can=$('photoEditCanvas'),h=1000,w=Math.round(h*(t.ratio||1/3));if(can.width!==w||can.height!==h){can.width=w;can.height=h}draw(can,themes.indexOf(t),editImages,false,editDraft);let q=normalizedSlots(t)[editSlot];let c=can.getContext('2d');c.save();c.strokeStyle='#fff';c.lineWidth=6;c.strokeRect(q.x*w,q.y*h,q.w*w,q.h*h);c.strokeStyle='#6844d9';c.lineWidth=3;c.strokeRect(q.x*w,q.y*h,q.w*w,q.h*h);c.restore();let m=cropMetrics(editImages[editSlot],q.w*w,q.h*h,editDraft[editSlot]);$('editX').disabled=!m||m.panW<.1;$('editY').disabled=!m||m.panH<.1;}
-function openPhotoEditor(){let t=themes[selected];if(!t||!photos.length)return;stopEditCamera();editOriginalImages=photos.slice();editImages=photos.slice();editFileRequest=null;editPhotoBusy=false;editFrameId=t.id;editDraft=defaultTransforms(t).map((a,i)=>cleanTransform(photoEdits.get(t.id)?.[i]||a));editSlot=0;editDrag=null;$('editFrameLabel').textContent=t.name+' · '+Math.min(photos.length,editDraft.length)+'장';let el=$('editSlotButtons');el.replaceChildren();for(let i=0;i<Math.min(photos.length,editDraft.length);i++){let b=document.createElement('button');b.type='button';b.textContent=(i+1)+'번 사진';b.onclick=()=>editSelect(i);el.append(b)}$('photoEditDialog').hidden=false;$('editPhotoStatus').textContent='';setEditBusy(false);editSelect(0)}
-function closePhotoEditor(){stopEditCamera();editDraft=null;editImages=null;editOriginalImages=null;editFileRequest=null;editDrag=null;editFrameId=null;editPhotoBusy=false;$('photoEditDialog').hidden=true}
-function changeEdit(patch){if(!editDraft||editPhotoBusy)return;editDraft[editSlot]=cleanTransform({...editDraft[editSlot],...patch});updateEditControls();renderPhotoEditor()}
+function editSelect(i){if(!editDraft||editPhotoBusy||i>=editImages.length||i>=editDraft.length||i<0)return;if(i!==editSlot){clearSavedPicker();stopEditCamera();editDrag=null;$('editPhotoStatus').textContent=''}editSlot=i;updateEditControls();renderPhotoEditor()}
+function updateEditControls(){let a=editDraft[editSlot];if(!a)return;for(const [id,key] of [['editZoom','zoom'],['editX','x'],['editY','y']]){$(id).value=a[key];$(id+'Value').textContent=key==='zoom'?Math.round(a[key])+'%':Math.round(a[key])}for(let [i,b] of [...$('editSlotButtons').children].entries()){b.classList.toggle('active',i===editSlot);b.setAttribute('aria-pressed',String(i===editSlot))}setEditRestoreState();syncEditSavedUI()}
+function renderPhotoEditor(){let t=editTarget();if(!t||!editDraft)return;let can=$('photoEditCanvas'),h=1000,w=Math.round(h*(t.ratio||1/3));if(can.width!==w||can.height!==h){can.width=w;can.height=h}draw(can,themes.indexOf(t),editImages,false,editDraft);let q=normalizedSlots(t)[editSlot];let c=can.getContext('2d');c.save();c.strokeStyle='#fff';c.lineWidth=6;c.strokeRect(q.x*w,q.y*h,q.w*w,q.h*h);c.strokeStyle='#6844d9';c.lineWidth=3;c.strokeRect(q.x*w,q.y*h,q.w*w,q.h*h);c.restore();let locked=isSavedCut(editImages[editSlot]),m=locked?null:cropMetrics(editImages[editSlot],q.w*w,q.h*h,editDraft[editSlot]);$('editZoom').disabled=locked;$('editX').disabled=!m||m.panW<.1;$('editY').disabled=!m||m.panH<.1;}
+function openPhotoEditor(){let t=themes[selected];if(!t||!photos.length)return;clearSavedPicker();stopEditCamera();editOriginalImages=photos.slice();editImages=photos.slice();editFileRequest=null;editPhotoBusy=false;editFrameId=t.id;editDraft=defaultTransforms(t).map((a,i)=>cleanTransform(photoEdits.get(t.id)?.[i]||a));editSlot=0;editDrag=null;$('editFrameLabel').textContent=t.name+' · '+Math.min(photos.length,editDraft.length)+'장';let el=$('editSlotButtons');el.replaceChildren();for(let i=0;i<Math.min(photos.length,editDraft.length);i++){let b=document.createElement('button');b.type='button';b.textContent=(i+1)+'번 사진';b.onclick=()=>editSelect(i);el.append(b)}$('photoEditDialog').hidden=false;$('editPhotoStatus').textContent='';setEditBusy(false);editSelect(0)}
+function closePhotoEditor(){clearSavedPicker();stopEditCamera();editDraft=null;editImages=null;editOriginalImages=null;editFileRequest=null;editDrag=null;editFrameId=null;editPhotoBusy=false;$('photoEditDialog').hidden=true}
+function changeEdit(patch){if(!editDraft||editPhotoBusy||isSavedCut(editImages[editSlot])||editSavedPending)return;editDraft[editSlot]=cleanTransform({...editDraft[editSlot],...patch});updateEditControls();renderPhotoEditor()}
 $('editPhotos').onclick=openPhotoEditor;
 $('cancelEditPhotos').onclick=closePhotoEditor;
-$('applyEditPhotos').onclick=()=>{if(!editDraft||editPhotoBusy)return;const changed=editImages.map((im,i)=>im!==editOriginalImages[i]);for(const [fid,trans] of photoEdits){if(fid===editFrameId)continue;photoEdits.set(fid,trans.map((t,i)=>changed[i]?undefined:t))}photos=editImages.slice();photoEdits.set(editFrameId,editDraft.map(cleanTransform));closePhotoEditor();renderResult();$('saveStatus').textContent='사진 수정이 적용되었습니다.'};
+$('applyEditPhotos').onclick=()=>{if(!editDraft||editPhotoBusy)return;if(editSavedPending){$('editPhotoStatus').textContent='가져올 컷을 먼저 확인하거나 가져오기를 취소하세요.';return}const changed=editImages.map((im,i)=>im!==editOriginalImages[i]);for(const [fid,trans] of photoEdits){if(fid===editFrameId)continue;photoEdits.set(fid,trans.map((t,i)=>changed[i]?undefined:t))}photos=editImages.slice();photoEdits.set(editFrameId,editDraft.map(cleanTransform));closePhotoEditor();renderResult();$('saveStatus').textContent='사진 수정이 적용되었습니다.'};
 for(const [id,key] of [['editZoom','zoom'],['editX','x'],['editY','y']])$(id).oninput=()=>changeEdit({[key]:Number($(id).value)});
 $('editCenter').onclick=()=>changeEdit({x:0,y:0});
 document.querySelectorAll('[data-edit-nudge]').forEach(b=>b.onclick=()=>{if(!editDraft)return;let [x,y]=b.dataset.editNudge.split(',').map(Number),a=editDraft[editSlot];changeEdit({x:a.x+x,y:a.y+y})});
 $('resetEditSlot').onclick=()=>{if(editDraft)changeEdit(defaultTransforms(editTarget())[editSlot])};
-$('resetEditAll').onclick=()=>{if(!editDraft||editPhotoBusy)return;editDraft.splice(0,editDraft.length,...defaultTransforms(editTarget()));updateEditControls();renderPhotoEditor()};
+$('resetEditAll').onclick=()=>{if(!editDraft||editPhotoBusy)return;editDraft.splice(0,editDraft.length,...defaultTransforms(editTarget()).map((a,i)=>isSavedCut(editImages[i])?editDraft[i]:a));updateEditControls();renderPhotoEditor()};
 function editPointer(e){let can=$('photoEditCanvas'),r=can.getBoundingClientRect(),scale=Math.min(r.width/can.width,r.height/can.height),w=can.width*scale,h=can.height*scale;return {x:(e.clientX-r.left-(r.width-w)/2)/w,y:(e.clientY-r.top-(r.height-h)/2)/h}}
-$('photoEditCanvas').onpointerdown=e=>{if(!editDraft||editPhotoBusy||editRetakeOpen())return;let p=editPointer(e),t=editTarget(),arr=normalizedSlots(t);let i=arr.findIndex((q,i)=>i<editImages.length&&p.x>=q.x&&p.x<=q.x+q.w&&p.y>=q.y&&p.y<=q.y+q.h);if(i<0)return;editSelect(i);let q=arr[i],can=$('photoEditCanvas'),m=cropMetrics(editImages[i],q.w*can.width,q.h*can.height,editDraft[i]);if(!m)return;editDrag={p,m,a:{...editDraft[i]}};can.setPointerCapture(e.pointerId)};
+$('photoEditCanvas').onpointerdown=e=>{if(!editDraft||editPhotoBusy||editRetakeOpen()||editSavedPending)return;let p=editPointer(e),t=editTarget(),arr=normalizedSlots(t);let i=arr.findIndex((q,i)=>i<editImages.length&&p.x>=q.x&&p.x<=q.x+q.w&&p.y>=q.y&&p.y<=q.y+q.h);if(i<0)return;editSelect(i);if(isSavedCut(editImages[i]))return;let q=arr[i],can=$('photoEditCanvas'),m=cropMetrics(editImages[i],q.w*can.width,q.h*can.height,editDraft[i]);if(!m)return;editDrag={p,m,a:{...editDraft[i]}};can.setPointerCapture(e.pointerId)};
 $('photoEditCanvas').onpointermove=e=>{if(!editDrag)return;let can=$('photoEditCanvas'),p=editPointer(e),{m,a}=editDrag;changeEdit({x:m.panW>.1?a.x+(p.x-editDrag.p.x)*can.width/m.panW*200:a.x,y:m.panH>.1?a.y+(p.y-editDrag.p.y)*can.height/m.panH*200:a.y})};
 $('photoEditCanvas').onpointerup=$('photoEditCanvas').onpointercancel=$('photoEditCanvas').onlostpointercapture=()=>{editDrag=null};
-window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('photoEditDialog').hidden){if(editRetakeOpen())stopEditCamera();else closePhotoEditor()}});window.addEventListener('pagehide',()=>{if(editDraft)stopEditCamera()});
+window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('photoEditDialog').hidden){if(editSavedPending){clearSavedPicker();updateEditControls()}else if(editRetakeOpen())stopEditCamera();else closePhotoEditor()}});window.addEventListener('pagehide',()=>{if(editDraft)stopEditCamera()});
 function updateDefaultControls(){let i=Number($('slotSelect').value),a=cleanTransform(draftTransforms[i]);for(let [id,key] of [['defaultZoom','zoom'],['defaultX','x'],['defaultY','y']]){$(id).value=a[key];$(id+'Value').textContent=Math.round(a[key])+(key==='zoom'?'%':'')}}
 for(let [id,key] of [['defaultZoom','zoom'],['defaultX','x'],['defaultY','y']])$(id).oninput=()=>{let i=Number($('slotSelect').value);draftTransforms[i]=cleanTransform({...draftTransforms[i],[key]:Number($(id).value)});previewDraft()};
 $('resetDefault').onclick=()=>{draftTransforms[Number($('slotSelect').value)]=cleanTransform();previewDraft()};
@@ -452,7 +674,9 @@ function openMobileSave(){$('saveMobileImage').src=$('finalCanvas').toDataURL('i
 $('closeMobileSave').onclick=()=>{$('saveMobileDialog').hidden=true;$('saveMobileImage').removeAttribute('src')};
 $('mobileDownload').onclick=()=>{try{downloadBlob(completedBlob(),completedFilename());$('saveStatus').textContent='다운로드 파일 또는 사진 앱을 확인하세요.'}catch(e){$('saveStatus').textContent='사진을 길게 눌러 저장해 주세요.'}};
 $('shareMobile').onclick=async()=>{try{let file=new File([completedBlob()],completedFilename(),{type:'image/png'});if(navigator.share&&navigator.canShare?.({files:[file]})){await navigator.share({files:[file],title:'jaewon4cut'});return}}catch(e){if(e?.name==='AbortError')return}openMobileSave()};
-if(mobileDevice)$('save').onclick=()=>$('shareMobile').click();
+// The fixed save bar keeps iOS/Android share and file download distinct.
+$('save').onclick=()=>{try{downloadBlob(completedBlob(),completedFilename());$('saveStatus').textContent='다운로드 폴더에서 사진을 확인해 주세요.'}catch(e){openMobileSave()}};
+
 window.addEventListener('keydown',e=>{if(e.key==='Escape'&&!$('saveMobileDialog').hidden)$('closeMobileSave').click()});
 // Disable the unavailable secure-context camera mode gracefully; file capture remains available.
 if(!navigator.mediaDevices?.getUserMedia)$('liveMode').title='자동 촬영은 HTTPS 또는 localhost에서 사용할 수 있습니다.';
@@ -460,19 +684,54 @@ if(!navigator.mediaDevices?.getUserMedia)$('liveMode').title='자동 촬영은 H
 
 // Screen-sharing mode: use real browser fullscreen when supported; otherwise use
 // a distraction-free viewport inside the browser. Keep the previous fold settings.
-let presentationActive=false,presentationTools=false,presentationPrevious=null,presentationOwnFullscreen=false,presentationRequestPending=false;
+let presentationActive=false,presentationTools=false,presentationPrevious=null,presentationOwnFullscreen=false,presentationRequestPending=false,presentationCropOnly=false;
+let tvFitKey='';
 let displayFold={menu:false,guide:false,capture:false};
 const displayFoldSpec={menu:['foldMenu','상단 메뉴','shoot-menu-folded'],guide:['foldGuide','촬영 안내','shoot-guide-folded'],capture:['foldCapture','촬영 버튼','shoot-capture-folded']};
 function documentFullscreen(){return document.fullscreenElement||document.webkitFullscreenElement||null}
 function getFullscreenRequest(){let el=document.documentElement;return el&&(el.requestFullscreen||el.webkitRequestFullscreen)}
 function isStandaloneDisplay(){return !!(navigator.standalone||(typeof matchMedia==='function'&&matchMedia('(display-mode: standalone)').matches))}
+// Fit the real canvas aspect ratios inside the available stage. Portrait stacks
+// the previews, landscape puts them side by side. Neither canvas is stretched.
+function fitTVGeometry(width,height,cropRatio,stripRatio,portrait,only=false){
+ const W=Math.max(1,Math.floor(width)),H=Math.max(1,Math.floor(height)),gap=8;
+ const fit=(w,h,r)=>{const a=Math.max(1,Math.min(w,h*r));return {w:Math.max(1,Math.floor(a)),h:Math.max(1,Math.floor(a/r))}};
+ if(only)return {columns:[W],rows:[H],main:fit(W,H,cropRatio),strip:{w:0,h:0},gap:0};
+ if(portrait){
+  // Prioritize full-width current shot, with a useful strip below it.
+  const stripMin=Math.min(H*.33,190),main=fit(W,Math.max(1,H-gap-stripMin),cropRatio),strip=fit(W,Math.max(1,H-gap-main.h),stripRatio);
+  return {columns:[W],rows:[main.h,strip.h],main,strip,gap};
+ }
+ const stripW=Math.max(1,Math.min(W*.27,H*stripRatio)),strip=fit(stripW,H,stripRatio),main=fit(Math.max(1,W-strip.w-gap),H,cropRatio);
+ return {columns:[main.w,strip.w],rows:[Math.max(main.h,strip.h)],main,strip,gap};
+}
+function fitTVPreview(){
+ const stage=$('liveLayout'),crop=$('liveCrop'),full=$('liveFull');
+ if(!presentationActive||!Object.values(displayFold).every(Boolean)||captureMode!=='live'||stage.hidden||!crop.width||!crop.height)return;
+ const w=stage.clientWidth,h=stage.clientHeight;
+ if(!w||!h)return;
+ const cr=crop.width/crop.height,sr=full.width/full.height;
+ if(!Number.isFinite(cr)||!Number.isFinite(sr)||cr<=0||sr<=0)return;
+ const portrait=(typeof matchMedia==='function'?matchMedia('(orientation: portrait)').matches:h>w);
+ const key=[w,h,cr,sr,portrait,presentationCropOnly].join('|');
+ if(key===tvFitKey)return;tvFitKey=key;
+ const g=fitTVGeometry(w,h,cr,sr,portrait,presentationCropOnly);
+ stage.style.setProperty('--tv-columns',g.columns.map(n=>n+'px').join(' '));
+ stage.style.setProperty('--tv-rows',g.rows.map(n=>n+'px').join(' '));
+ stage.style.setProperty('--tv-gap',g.gap+'px');
+}
 function syncFullscreenCapture(){
  const active=screen==='shoot'&&presentationActive;
  const live=captureMode==='live',remaining=photos.length<shotTotal();
  const shutter=$('fullscreenShutter'),auto=$('fullscreenAuto');
  shutter.hidden=!active;
  shutter.disabled=!active||!remaining||(live?(!cameraReady||running||manualBusy):nativeBusy);
+ shutter.textContent=remaining?`📷 ${photos.length+1}/${shotTotal()} 촬영`:'촬영 완료';
  shutter.setAttribute('aria-label',remaining?`${photos.length+1}번째 사진 촬영`:'촬영 완료');
+ const preview=$('fullscreenPreview');
+ preview.hidden=!active||!live;
+ preview.textContent=presentationCropOnly?'전체컷 함께 보기':'현재 컷만 크게';
+ preview.setAttribute('aria-pressed',String(presentationCropOnly));
  auto.hidden=!active||!live;
  // In automatic mode, the same small button stops the current sequence.
  auto.disabled=!active||!live||(!running&&(!cameraReady||manualBusy||!remaining));
@@ -491,6 +750,10 @@ function renderDisplayControls(){
  }
  body?.classList.toggle('presentation-mode',active);
  body?.classList.toggle('presentation-clean',clean);
+ body?.classList.toggle('presentation-crop-only',active&&presentationCropOnly);
+ body?.classList.toggle('result-screen',screen==='result');
+ tvFitKey='';
+ if(clean)fitTVPreview();
  $('displayPanelToggles').hidden=active&&!presentationTools;
  $('showDisplayControls').hidden=!active;
  $('showDisplayControls').textContent=presentationTools?'☰ 조작 닫기':'☰ 조작 열기';
@@ -514,7 +777,7 @@ function closePresentation(exitBrowser=true){
 }
 function openPresentation(){
  if(screen!=='shoot'||presentationActive)return;
- presentationPrevious={...displayFold};presentationActive=true;presentationTools=false;
+ presentationPrevious={...displayFold};presentationActive=true;presentationTools=false;presentationCropOnly=false;
  displayFold={menu:true,guide:true,capture:true};renderDisplayControls();window.scrollTo(0,0);
  // request on the actual user gesture, never on the video element (which would hide overlays)
  const request=getFullscreenRequest();
@@ -543,6 +806,11 @@ function syncDisplayScreen(name){
 for(const [part,[id]] of Object.entries(displayFoldSpec))$(id).onclick=()=>{displayFold[part]=!displayFold[part];renderDisplayControls()};
 $('showDisplayControls').onclick=()=>{presentationTools=!presentationTools;renderDisplayControls()};
 $('fullscreenToggle').onclick=()=>presentationActive?closePresentation():openPresentation();
+$('fullscreenPreview').onclick=()=>{if(!presentationActive||captureMode!=='live')return;presentationCropOnly=!presentationCropOnly;renderDisplayControls()};
+window.addEventListener('resize',fitTVPreview);
+window.addEventListener('orientationchange',fitTVPreview);
+window.visualViewport?.addEventListener('resize',fitTVPreview);
+if(typeof ResizeObserver==='function')new ResizeObserver(fitTVPreview).observe($('liveLayout'));
 $('fullscreenShutter').onclick=()=>{
  if($('fullscreenShutter').hidden||$('fullscreenShutter').disabled)return;
  if(captureMode==='native'){$('nativeCapture').click();return}
